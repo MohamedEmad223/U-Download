@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/sample/sample_data.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../domain/entities/quality_option_entity.dart';
 
 /// One white card with the three quality choices.
 class FormatOptionsCard extends StatelessWidget {
@@ -13,7 +13,7 @@ class FormatOptionsCard extends StatelessWidget {
     required this.onSelected,
   });
 
-  final List<SampleFormatOption> options;
+  final List<QualityOptionEntity> options;
   final int selected;
   final ValueChanged<int> onSelected;
 
@@ -44,7 +44,7 @@ class _OptionRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final SampleFormatOption option;
+  final QualityOptionEntity option;
   final bool selected;
   final VoidCallback onTap;
 
@@ -73,16 +73,17 @@ class _OptionRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      option.label,
+                      option.name,
                       style: AppTextStyles.itemTitle.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(option.subtitle, style: AppTextStyles.muted),
+                    Text(option.hint, style: AppTextStyles.muted),
                   ],
                 ),
               ),
-              Text('${option.sizeMb} MB', style: AppTextStyles.muted),
+              if (option.sizeLabel != null)
+                Text(option.sizeLabel!, style: AppTextStyles.muted),
             ],
           ),
         ),
