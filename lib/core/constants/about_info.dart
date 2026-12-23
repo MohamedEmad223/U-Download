@@ -17,7 +17,7 @@ class AboutInfo {
   static const String instagram =
       'https://www.instagram.com/mohamedemadx22?jplx=eXRteTVjNnR3NHR3';
 
-  static const String version = '1.0.1';
+  static const String version = '1.0.3';
   static const String permissionNote =
       'Only save videos and audio that you own or have permission to '
       'download.';
