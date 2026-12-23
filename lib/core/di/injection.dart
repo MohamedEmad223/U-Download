@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
 
+import '../../features/app_update/data/app_update_data_source.dart';
+import '../../features/app_update/presentation/bloc/app_update_cubit.dart';
 import '../../features/choose_format/data/datasources/choose_format_data_source.dart';
 import '../../features/choose_format/data/repos/choose_format_repository_impl.dart';
 import '../../features/choose_format/domain/repos/choose_format_repository.dart';
@@ -40,6 +42,12 @@ Future<void> configureDependencies({DownloadEngine? engine}) async {
   _downloads();
   _linkError();
   _mainShell();
+  _appUpdate();
+}
+
+void _appUpdate() {
+  getIt.registerLazySingleton(() => AppUpdateDataSource());
+  getIt.registerFactory(() => AppUpdateCubit(getIt()));
 }
 
 void _chooseFormat() {

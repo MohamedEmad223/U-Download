@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/di/injection.dart';
 import '../../../../core/routing/app_routes.dart';
+import '../../../app_update/presentation/bloc/app_update_cubit.dart';
+import '../../../app_update/presentation/widgets/update_dialog.dart';
 import '../../../downloads/presentation/screens/downloads_screen.dart';
 import '../../../home/presentation/screens/home_screen.dart';
 import '../bloc/main_shell_cubit.dart';
@@ -16,9 +21,23 @@ class MainShellScreen extends StatefulWidget {
 }
 
 class _MainShellScreenState extends State<MainShellScreen> {
+  late final AppUpdateCubit _update = getIt<AppUpdateCubit>();
+  StreamSubscription<Object?>? _updateSub;
+
+  @override
+  void dispose() {
+    _updateSub?.cancel();
+    _update.close();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _updateSub = _update.stream.listen((info) {
+      if (info != null && mounted) showUpdateDialog(context, info);
+    });
+    _update.check();
     // A link may have arrived before this screen was ready.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _openSharedLink(context.read<MainShellCubit>().state);
