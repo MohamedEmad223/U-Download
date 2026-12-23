@@ -1,10 +1,12 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
-import '../../../../core/widgets/sample_message.dart';
+import '../../../../core/widgets/app_message.dart';
 import '../../../../core/widgets/thumbnail_box.dart';
+import '../../../downloads/presentation/bloc/downloads_cubit.dart';
 
 class RecentItemTile extends StatelessWidget {
   const RecentItemTile({super.key, required this.item});
@@ -18,6 +20,7 @@ class RecentItemTile extends StatelessWidget {
         ThumbnailBox(
           seed: item.thumbnailSeed,
           isAudio: item.isAudio,
+          imageUrl: item.thumbnailUrl,
           width: 64,
           height: 56,
         ),
@@ -51,8 +54,10 @@ class RecentItemTile extends StatelessWidget {
             fixedSize: const Size(44, 44),
           ),
           icon: const Icon(Icons.play_arrow_rounded),
-          onPressed: () =>
-              showSampleMessage(context, 'Playing files comes later.'),
+          onPressed: () => showErrorIfAny(
+            context,
+            context.read<DownloadsCubit>().play(item),
+          ),
         ),
       ],
     );

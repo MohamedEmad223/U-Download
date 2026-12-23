@@ -42,12 +42,10 @@ class _LinkInputCardState extends State<LinkInputCard> {
       return;
     }
 
-    _controller.text = link;
+    // Clear the field so the next paste starts from the new link.
+    _controller.clear();
     setState(() => _errorText = null);
-    final route = LinkFinder.isSampleFailure(link)
-        ? AppRoutes.linkError
-        : AppRoutes.chooseFormat;
-    Navigator.of(context).pushNamed(route, arguments: link);
+    Navigator.of(context).pushNamed(AppRoutes.chooseFormat, arguments: link);
   }
 
   @override

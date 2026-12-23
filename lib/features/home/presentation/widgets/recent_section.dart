@@ -1,8 +1,11 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/sample/sample_scope.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../downloads/presentation/bloc/downloads_cubit.dart';
+import '../../../downloads/presentation/bloc/downloads_state.dart';
+import '../../../main_shell/presentation/bloc/main_shell_cubit.dart';
 import 'recent_item_tile.dart';
 
 class RecentSection extends StatelessWidget {
@@ -10,11 +13,11 @@ class RecentSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = SampleScope.of(context);
-    return ListenableBuilder(
-      listenable: scope.store,
-      builder: (context, _) {
-        final items = scope.store.finished.take(3).toList();
+    return BlocBuilder<DownloadsCubit, DownloadsState>(
+      builder: (context, state) {
+        final items = state is DownloadsLoaded
+            ? state.finished.take(3).toList()
+            : const [];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -29,7 +32,9 @@ class RecentSection extends StatelessWidget {
                     foregroundColor: AppColors.green,
                     textStyle: AppTextStyles.button,
                   ),
-                  onPressed: () => scope.tabIndex.value = 1,
+                  onPressed: () => context.read<MainShellCubit>().selectTab(
+                    MainShellCubit.downloadsTab,
+                  ),
                   child: const Text('See all'),
                 ),
               ],

@@ -1,29 +1,53 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/sample/sample_scope.dart';
+import '../../../../core/routing/app_routes.dart';
 import '../../../downloads/presentation/screens/downloads_screen.dart';
 import '../../../home/presentation/screens/home_screen.dart';
+import '../bloc/main_shell_cubit.dart';
+import '../bloc/main_shell_state.dart';
 import '../widgets/shell_bottom_bar.dart';
 
-class MainShellScreen extends StatelessWidget {
+class MainShellScreen extends StatefulWidget {
   const MainShellScreen({super.key});
 
   @override
+  State<MainShellScreen> createState() => _MainShellScreenState();
+}
+
+class _MainShellScreenState extends State<MainShellScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // A link may have arrived before this screen was ready.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _openSharedLink(context.read<MainShellCubit>().state);
+    });
+  }
+
+  void _openSharedLink(MainShellState state) {
+    final link = state.sharedLink;
+    if (link == null) return;
+    context.read<MainShellCubit>().sharedLinkHandled();
+    Navigator.of(context).pushNamed(AppRoutes.chooseFormat, arguments: link);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final tabIndex = SampleScope.of(context).tabIndex;
-    return ValueListenableBuilder<int>(
-      valueListenable: tabIndex,
-      builder: (context, index, _) {
+    return BlocConsumer<MainShellCubit, MainShellState>(
+      listenWhen: (previous, current) => current.sharedLink != null,
+      listener: (context, state) => _openSharedLink(state),
+      builder: (context, state) {
         return Scaffold(
           body: SafeArea(
             child: IndexedStack(
-              index: index,
+              index: state.tabIndex,
               children: const [HomeScreen(), DownloadsScreen()],
             ),
           ),
           bottomNavigationBar: ShellBottomBar(
-            selectedIndex: index,
-            onSelected: (value) => tabIndex.value = value,
+            selectedIndex: state.tabIndex,
+            onSelected: context.read<MainShellCubit>().selectTab,
           ),
         );
       },
