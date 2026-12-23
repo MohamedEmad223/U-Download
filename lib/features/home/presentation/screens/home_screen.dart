@@ -12,7 +12,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.all(AppTheme.pagePadding),
+      padding: const EdgeInsets.all(AppTheme.pagePadding).copyWith(
+        bottom: AppTheme.pagePadding + MediaQuery.paddingOf(context).bottom,
+      ),
       children: const [
         HomeHeader(),
         SizedBox(height: 24),

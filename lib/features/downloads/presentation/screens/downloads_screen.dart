@@ -40,7 +40,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             ? state.finished.where(_matches).toList()
             : const <DownloadItemEntity>[];
         return ListView(
-          padding: const EdgeInsets.all(AppTheme.pagePadding),
+          padding: const EdgeInsets.all(AppTheme.pagePadding).copyWith(
+            bottom: AppTheme.pagePadding + MediaQuery.paddingOf(context).bottom,
+          ),
           children: [
             const Text('Downloads', style: AppTextStyles.screenTitle),
             const SizedBox(height: 16),

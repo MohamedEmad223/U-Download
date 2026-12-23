@@ -39,7 +39,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
       listener: (context, state) => _openSharedLink(state),
       builder: (context, state) {
         return Scaffold(
+          extendBody: true,
           body: SafeArea(
+            bottom: false,
             child: IndexedStack(
               index: state.tabIndex,
               children: const [HomeScreen(), DownloadsScreen()],
