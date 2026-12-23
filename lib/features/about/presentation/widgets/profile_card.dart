@@ -26,14 +26,7 @@ class ProfileCard extends StatelessWidget {
                 const CircleAvatar(
                   radius: 36,
                   backgroundColor: AppColors.mint,
-                  child: Text(
-                    'Photo',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.fontFamily,
-                      fontSize: 14,
-                      color: AppColors.darkGreen,
-                    ),
-                  ),
+                  backgroundImage: AssetImage(AboutInfo.photoAsset),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
