@@ -27,6 +27,12 @@ class ThumbnailBox extends StatelessWidget {
     final drawing = CustomPaint(
       painter: isAudio ? const _WavePainter() : _ScenePainter(seed),
     );
+    // Decode the picture at the size it is shown, not at its full size. A
+    // 1280x720 thumbnail costs ~3.6 MB of memory decoded; at 64 px wide it
+    // costs a few KB.
+    final cacheWidth = width == null
+        ? null
+        : (width! * MediaQuery.devicePixelRatioOf(context)).round();
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: SizedBox(
@@ -37,6 +43,9 @@ class ThumbnailBox extends StatelessWidget {
             : Image.network(
                 imageUrl,
                 fit: BoxFit.cover,
+                cacheWidth: cacheWidth,
+                filterQuality: FilterQuality.low,
+                gaplessPlayback: true,
                 loadingBuilder: (context, child, progress) =>
                     progress == null ? child : drawing,
                 errorBuilder: (context, error, stack) => drawing,

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/cubit/safe_emit.dart';
@@ -33,10 +34,52 @@ class DownloadsCubit extends Cubit<DownloadsState> with SafeEmit {
   ) : super(const DownloadsLoading()) {
     _items = watchDownloads().listen(
       (result) => result.when(
-        success: (items) => safeEmit(DownloadsLoaded(items)),
+        success: _push,
         failure: (error) => safeEmit(DownloadsError(error.message)),
       ),
     );
+  }
+
+  /// The engine reports progress many times a second. The screen only needs
+  /// a few updates a second, so extra lists wait for the next slot and only
+  /// the newest one is shown.
+  static const _minGap = Duration(milliseconds: 250);
+  Timer? _gap;
+  bool _disposed = false;
+  List<DownloadItemEntity>? _pending;
+
+  void _push(List<DownloadItemEntity> items) {
+    final current = state;
+    final latest =
+        _pending ?? (current is DownloadsLoaded ? current.items : null);
+    if (latest != null && listEquals(latest, items)) return; // nothing new
+    _pending = items;
+    // Pause, failure, completion, new or removed items show at once. Only
+    // plain progress ticks wait for the slot.
+    final progressOnly = latest != null && _sameShape(latest, items);
+    if (progressOnly && (_gap?.isActive ?? false)) return;
+    _flush();
+  }
+
+  /// True when both lists hold the same items in the same state, so only
+  /// numbers like progress and time left can differ.
+  bool _sameShape(List<DownloadItemEntity> a, List<DownloadItemEntity> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].id != b[i].id || a[i].status != b[i].status) return false;
+    }
+    return true;
+  }
+
+  void _flush() {
+    final items = _pending;
+    if (items == null || _disposed) return;
+    _pending = null;
+    safeEmit(DownloadsLoaded(items));
+    _gap?.cancel(); // a status change can flush while a slot is still open
+    _gap = Timer(_minGap, () {
+      if (_pending != null) _flush();
+    });
   }
 
   // Each action gives back a message when it failed, and null when it worked.
@@ -58,6 +101,8 @@ class DownloadsCubit extends Cubit<DownloadsState> with SafeEmit {
 
   @override
   Future<void> close() async {
+    _disposed = true; // no new timers from here on
+    _gap?.cancel();
     await _items.cancel();
     return super.close();
   }

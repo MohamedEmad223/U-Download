@@ -28,12 +28,17 @@ class HomeHeader extends StatelessWidget {
           child: InkResponse(
             radius: 28,
             onTap: () => Navigator.of(context).pushNamed(AppRoutes.about),
-            child: const Padding(
-              padding: EdgeInsets.all(2),
+            child: Padding(
+              padding: const EdgeInsets.all(2),
               child: CircleAvatar(
                 radius: 22,
                 backgroundColor: AppColors.mint,
-                backgroundImage: AssetImage(AboutInfo.photoAsset),
+                // The photo is shown 44 px wide, so decode it at that size
+                // instead of its full resolution.
+                backgroundImage: ResizeImage(
+                  const AssetImage(AboutInfo.photoAsset),
+                  width: (44 * MediaQuery.devicePixelRatioOf(context)).round(),
+                ),
               ),
             ),
           ),

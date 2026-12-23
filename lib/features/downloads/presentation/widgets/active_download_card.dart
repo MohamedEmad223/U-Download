@@ -54,13 +54,16 @@ class ActiveDownloadCard extends StatelessWidget {
               style: onGreen.copyWith(fontSize: 14, color: AppColors.mint),
             ),
             const SizedBox(height: 12),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: item.isFinishing ? null : item.progress,
-                minHeight: 10,
-                backgroundColor: AppColors.track,
-                color: stopped ? AppColors.pausedBar : AppColors.yellow,
+            // Own layer: a progress tick repaints just the bar, not the card.
+            RepaintBoundary(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: item.isFinishing ? null : item.progress,
+                  minHeight: 10,
+                  backgroundColor: AppColors.track,
+                  color: stopped ? AppColors.pausedBar : AppColors.yellow,
+                ),
               ),
             ),
             const SizedBox(height: 16),

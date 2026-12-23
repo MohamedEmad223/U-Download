@@ -50,6 +50,43 @@ class DownloadItemEntity {
     this.mimeType = '',
   });
 
+  // Value equality lets the UI see "nothing changed for this item" and skip
+  // rebuilding it when the engine re-sends the whole list.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DownloadItemEntity &&
+          id == other.id &&
+          title == other.title &&
+          thumbnailUrl == other.thumbnailUrl &&
+          isAudio == other.isAudio &&
+          durationSeconds == other.durationSeconds &&
+          sizeBytes == other.sizeBytes &&
+          quality == other.quality &&
+          progress == other.progress &&
+          status == other.status &&
+          etaSeconds == other.etaSeconds &&
+          errorMessage == other.errorMessage &&
+          fileUri == other.fileUri &&
+          mimeType == other.mimeType;
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    title,
+    thumbnailUrl,
+    isAudio,
+    durationSeconds,
+    sizeBytes,
+    quality,
+    progress,
+    status,
+    etaSeconds,
+    errorMessage,
+    fileUri,
+    mimeType,
+  );
+
   bool get isCompleted => status == DownloadStatus.completed;
   bool get isPaused => status == DownloadStatus.paused;
   bool get isFailed => status == DownloadStatus.failed;

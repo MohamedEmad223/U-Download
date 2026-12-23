@@ -11,14 +11,21 @@ class DownloadsLoading extends DownloadsState {
 
 class DownloadsLoaded extends DownloadsState {
   final List<DownloadItemEntity> items;
-  const DownloadsLoaded(this.items);
+  DownloadsLoaded(this.items);
+
+  // Computed once per state. As plain getters they built two new lists every
+  // time a widget asked, and widgets ask on every rebuild.
 
   /// Everything that is not saved yet, including paused and failed.
-  List<DownloadItemEntity> get active =>
-      items.where((item) => !item.isCompleted).toList();
+  late final List<DownloadItemEntity> active = [
+    for (final item in items)
+      if (!item.isCompleted) item,
+  ];
 
-  List<DownloadItemEntity> get finished =>
-      items.where((item) => item.isCompleted).toList();
+  late final List<DownloadItemEntity> finished = [
+    for (final item in items)
+      if (item.isCompleted) item,
+  ];
 }
 
 class DownloadsError extends DownloadsState {

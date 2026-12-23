@@ -36,6 +36,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<MainShellCubit, MainShellState>(
       listenWhen: (previous, current) => current.sharedLink != null,
+      // Only a tab change needs a new Scaffold; a shared link does not.
+      buildWhen: (previous, current) => previous.tabIndex != current.tabIndex,
       listener: (context, state) => _openSharedLink(state),
       builder: (context, state) {
         return Scaffold(
