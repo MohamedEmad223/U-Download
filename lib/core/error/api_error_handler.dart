@@ -26,6 +26,10 @@ class ApiErrorHandler {
     final lower = text.toLowerCase();
     bool has(List<String> words) => words.any(lower.contains);
 
+    if (has(['spotify']) && has(['drm', 'protected', 'unsupported url'])) {
+      return "Spotify audio is protected, so it can't be saved here. "
+          'Use Spotify Premium offline mode instead.';
+    }
     if (has(['drm'])) {
       return "This video is copy-protected, so it can't be saved.";
     }

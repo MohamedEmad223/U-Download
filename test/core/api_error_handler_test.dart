@@ -10,6 +10,10 @@ void main() {
       say('ERROR: This video is DRM protected'),
       contains('copy-protected'),
     );
+    expect(
+      say('ERROR: [spotify] abc: This track is DRM protected'),
+      contains('Spotify Premium offline mode'),
+    );
     expect(say('ERROR: Sign in to confirm your age'), contains('sign in'));
     expect(say('ERROR: This video is premium content'), contains('paid'));
   });
