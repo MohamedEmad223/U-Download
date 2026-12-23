@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
-import '../../../../core/sample/sample_downloads_store.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/theme/app_theme.dart';
+import 'failed_download_card.dart';
 
 class ActiveDownloadCard extends StatelessWidget {
   const ActiveDownloadCard({
@@ -18,16 +18,16 @@ class ActiveDownloadCard extends StatelessWidget {
   final VoidCallback onPauseResume;
   final VoidCallback onCancel;
 
-  String get _statusText {
-    if (item.isPaused) return 'Paused at ${item.percent}%';
-    final left = ((1 - item.progress) * SampleDownloadsStore.secondsPerDownload)
-        .ceil();
-    return '${item.percent}%, about $left seconds left';
-  }
-
   @override
   Widget build(BuildContext context) {
-    final paused = item.isPaused;
+    if (item.isFailed) {
+      return FailedDownloadCard(
+        item: item,
+        onRetry: onPauseResume,
+        onCancel: onCancel,
+      );
+    }
+    final stopped = item.isPaused;
     const onGreen = TextStyle(
       fontFamily: AppTextStyles.fontFamily,
       color: Colors.white,
@@ -50,17 +50,17 @@ class ActiveDownloadCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              _statusText,
+              item.statusText,
               style: onGreen.copyWith(fontSize: 14, color: AppColors.mint),
             ),
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: LinearProgressIndicator(
-                value: item.progress,
+                value: item.isFinishing ? null : item.progress,
                 minHeight: 10,
                 backgroundColor: AppColors.track,
-                color: paused ? AppColors.pausedBar : AppColors.yellow,
+                color: stopped ? AppColors.pausedBar : AppColors.yellow,
               ),
             ),
             const SizedBox(height: 16),
@@ -68,13 +68,13 @@ class ActiveDownloadCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _CardButton(
-                    label: paused ? 'Resume' : 'Pause',
-                    icon: paused
+                    label: stopped ? 'Resume' : 'Pause',
+                    icon: stopped
                         ? Icons.play_arrow_rounded
                         : Icons.pause_rounded,
                     background: AppColors.card,
                     foreground: AppColors.darkGreen,
-                    onPressed: onPauseResume,
+                    onPressed: item.isFinishing ? null : onPauseResume,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -108,7 +108,7 @@ class _CardButton extends StatelessWidget {
   final IconData? icon;
   final Color background;
   final Color foreground;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
