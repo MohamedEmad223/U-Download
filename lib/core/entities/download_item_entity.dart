@@ -1,63 +1,96 @@
-enum DownloadStatus { downloading, paused, completed }
+import '../utils/size_format.dart';
+
+enum DownloadStatus { queued, running, paused, finishing, completed, failed }
 
 /// A video or audio file that is being saved, or was saved already.
 class DownloadItemEntity {
   final String id;
   final String title;
-  final bool isAudio;
-  final int durationSeconds;
-  final int sizeMb;
 
-  /// Quality text, for example `720p` or `192 kbps`.
+  /// Web address of the picture. Empty when there is none.
+  final String thumbnailUrl;
+  final bool isAudio;
+
+  /// Length of the video in seconds. 0 when unknown.
+  final int durationSeconds;
+
+  /// Size in bytes. 0 when unknown.
+  final int sizeBytes;
+
+  /// Quality text, for example `720p` or `MP3`. Empty for "best".
   final String quality;
 
   /// Download progress from 0.0 to 1.0.
   final double progress;
   final DownloadStatus status;
 
-  /// Picks the colour of the placeholder thumbnail.
-  final int thumbnailSeed;
+  /// Seconds left, or -1 when unknown.
+  final int etaSeconds;
+
+  /// Why the download stopped. Empty unless it failed.
+  final String errorMessage;
+
+  /// Where the finished file is. Empty until it is saved.
+  final String fileUri;
+  final String mimeType;
 
   const DownloadItemEntity({
     required this.id,
     required this.title,
     required this.isAudio,
-    required this.durationSeconds,
-    required this.sizeMb,
-    required this.quality,
-    required this.progress,
     required this.status,
-    this.thumbnailSeed = 0,
+    this.thumbnailUrl = '',
+    this.durationSeconds = 0,
+    this.sizeBytes = 0,
+    this.quality = '',
+    this.progress = 0,
+    this.etaSeconds = -1,
+    this.errorMessage = '',
+    this.fileUri = '',
+    this.mimeType = '',
   });
 
   bool get isCompleted => status == DownloadStatus.completed;
   bool get isPaused => status == DownloadStatus.paused;
+  bool get isFailed => status == DownloadStatus.failed;
+  bool get isFinishing => status == DownloadStatus.finishing;
   int get percent => (progress * 100).floor();
+
+  /// Picks the colour of the placeholder thumbnail.
+  int get thumbnailSeed => id.codeUnits.fold(0, (sum, unit) => sum + unit) % 3;
 
   String get kindLabel => isAudio ? 'Audio' : 'Video';
 
-  String get durationLabel {
-    final minutes = durationSeconds ~/ 60;
-    final seconds = (durationSeconds % 60).toString().padLeft(2, '0');
-    return '$minutes:$seconds';
-  }
+  /// For example `Video, 720p`.
+  String get shortDetails =>
+      [kindLabel, if (quality.isNotEmpty) quality].join(', ');
 
-  /// For example `Video, 720p` and `Video, 720p, 76 MB`.
-  String get shortDetails => '$kindLabel, $quality';
+  /// For example `Video, 720p, 76 MB`. The size is left out when unknown.
+  String get detailsLabel =>
+      [shortDetails, if (sizeBytes > 0) formatSize(sizeBytes)].join(', ');
 
-  String get detailsLabel => '$kindLabel, $quality, $sizeMb MB';
-
-  DownloadItemEntity copyWith({double? progress, DownloadStatus? status}) {
-    return DownloadItemEntity(
-      id: id,
-      title: title,
-      isAudio: isAudio,
-      durationSeconds: durationSeconds,
-      sizeMb: sizeMb,
-      quality: quality,
-      progress: progress ?? this.progress,
-      status: status ?? this.status,
-      thumbnailSeed: thumbnailSeed,
-    );
+  /// One line that says what the download is doing.
+  String get statusText {
+    switch (status) {
+      case DownloadStatus.queued:
+        return 'Waiting for its turn';
+      case DownloadStatus.paused:
+        return 'Paused at $percent%';
+      case DownloadStatus.failed:
+        final reason = errorMessage.isEmpty
+            ? 'Check your connection and try again.'
+            : errorMessage;
+        return 'Stopped at $percent%. $reason';
+      case DownloadStatus.finishing:
+        return 'Finishing';
+      case DownloadStatus.completed:
+        return 'Saved';
+      case DownloadStatus.running:
+        if (etaSeconds >= 60) {
+          return '$percent%, about ${(etaSeconds / 60).ceil()} min left';
+        }
+        if (etaSeconds >= 0) return '$percent%, about $etaSeconds sec left';
+        return '$percent%';
+    }
   }
 }

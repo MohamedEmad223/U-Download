@@ -2,13 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Placeholder illustration for a video or audio file.
-/// Real images come with real data.
+/// Picture for a video or audio file. Shows the real image when there is
+/// one, and a drawing while it loads or when it can't be loaded.
 class ThumbnailBox extends StatelessWidget {
   const ThumbnailBox({
     super.key,
     required this.seed,
     required this.isAudio,
+    this.imageUrl = '',
     this.width,
     this.height,
     this.radius = 14,
@@ -16,20 +17,30 @@ class ThumbnailBox extends StatelessWidget {
 
   final int seed;
   final bool isAudio;
+  final String imageUrl;
   final double? width;
   final double? height;
   final double radius;
 
   @override
   Widget build(BuildContext context) {
+    final drawing = CustomPaint(
+      painter: isAudio ? const _WavePainter() : _ScenePainter(seed),
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: SizedBox(
         width: width,
         height: height,
-        child: CustomPaint(
-          painter: isAudio ? const _WavePainter() : _ScenePainter(seed),
-        ),
+        child: imageUrl.isEmpty
+            ? drawing
+            : Image.network(
+                imageUrl,
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, progress) =>
+                    progress == null ? child : drawing,
+                errorBuilder: (context, error, stack) => drawing,
+              ),
       ),
     );
   }

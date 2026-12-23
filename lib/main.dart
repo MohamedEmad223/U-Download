@@ -1,38 +1,30 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/di/injection.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
-import 'core/sample/sample_downloads_store.dart';
-import 'core/sample/sample_scope.dart';
 import 'core/theme/app_theme.dart';
+import 'features/downloads/presentation/bloc/downloads_cubit.dart';
+import 'features/main_shell/presentation/bloc/main_shell_cubit.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await configureDependencies();
   runApp(const UDownloadApp());
 }
 
-class UDownloadApp extends StatefulWidget {
+class UDownloadApp extends StatelessWidget {
   const UDownloadApp({super.key});
 
   @override
-  State<UDownloadApp> createState() => _UDownloadAppState();
-}
-
-class _UDownloadAppState extends State<UDownloadApp> {
-  final SampleDownloadsStore _store = SampleDownloadsStore();
-  final ValueNotifier<int> _tabIndex = ValueNotifier<int>(0);
-
-  @override
-  void dispose() {
-    _store.dispose();
-    _tabIndex.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return SampleScope(
-      store: _store,
-      tabIndex: _tabIndex,
+    // Both cubits sit above MaterialApp because every screen uses them.
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<DownloadsCubit>()),
+        BlocProvider(create: (_) => getIt<MainShellCubit>()),
+      ],
       child: MaterialApp(
         title: 'UDownload',
         debugShowCheckedModeBanner: false,

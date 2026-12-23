@@ -16,10 +16,4 @@ class LinkFinder {
     }
     return null;
   }
-
-  /// For now, links with the word "fail" are treated as links that can't
-  /// be saved. This is sample behaviour until a real downloader exists.
-  static bool isSampleFailure(String link) {
-    return link.toLowerCase().contains('fail');
-  }
 }
