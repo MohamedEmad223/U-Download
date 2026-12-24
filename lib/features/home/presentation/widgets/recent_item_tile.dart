@@ -2,8 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/widgets/app_message.dart';
 import '../../../../core/widgets/thumbnail_box.dart';
 import '../../../downloads/presentation/bloc/downloads_cubit.dart';
@@ -33,14 +32,16 @@ class RecentItemTile extends StatelessWidget {
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.itemTitle.copyWith(color: AppColors.green),
+                style: context.style.itemTitle.copyWith(
+                  color: context.style.accent,
+                ),
               ),
               const SizedBox(height: 2),
               Text(
                 item.shortDetails,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.muted,
+                style: context.style.muted,
               ),
             ],
           ),
@@ -49,8 +50,8 @@ class RecentItemTile extends StatelessWidget {
           tooltip: 'Play',
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           style: IconButton.styleFrom(
-            backgroundColor: AppColors.mint,
-            foregroundColor: AppColors.darkGreen,
+            backgroundColor: context.style.mint,
+            foregroundColor: context.style.onMint,
             fixedSize: const Size(44, 44),
           ),
           icon: const Icon(Icons.play_arrow_rounded),

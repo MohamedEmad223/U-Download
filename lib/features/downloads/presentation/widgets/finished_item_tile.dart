@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/widgets/thumbnail_box.dart';
 
 enum _FinishedAction { play, share, delete }
@@ -33,7 +32,7 @@ class FinishedItemTile extends StatelessWidget {
             child: const Text('Keep'),
           ),
           TextButton(
-            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            style: TextButton.styleFrom(foregroundColor: context.style.error),
             onPressed: () => Navigator.of(context).pop(true),
             child: const Text('Delete'),
           ),
@@ -76,12 +75,12 @@ class FinishedItemTile extends StatelessWidget {
                   item.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.itemTitle.copyWith(
-                    color: AppColors.green,
+                  style: context.style.itemTitle.copyWith(
+                    color: context.style.accent,
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(item.detailsLabel, style: AppTextStyles.muted),
+                Text(item.detailsLabel, style: context.style.muted),
               ],
             ),
           ),

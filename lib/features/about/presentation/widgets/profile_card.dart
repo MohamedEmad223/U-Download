@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/about_info.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class ProfileCard extends StatelessWidget {
@@ -11,11 +10,11 @@ class ProfileCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const onGreen = TextStyle(
-      fontFamily: AppTextStyles.fontFamily,
-      color: Colors.white,
+      fontFamily: AppStyle.fontFamily,
+      color: AppStyle.onGreen,
     );
     return Card(
-      color: AppColors.green,
+      color: AppStyle.brandGreen,
       child: Padding(
         padding: const EdgeInsets.all(AppTheme.pagePadding),
         child: Column(
@@ -25,7 +24,7 @@ class ProfileCard extends StatelessWidget {
               children: [
                 const CircleAvatar(
                   radius: 36,
-                  backgroundColor: AppColors.mint,
+                  backgroundColor: AppStyle.onGreenMuted,
                   backgroundImage: AssetImage(AboutInfo.photoAsset),
                 ),
                 const SizedBox(width: 16),
@@ -44,7 +43,7 @@ class ProfileCard extends StatelessWidget {
                         AboutInfo.role,
                         style: onGreen.copyWith(
                           fontSize: 14,
-                          color: AppColors.mint,
+                          color: AppStyle.onGreenMuted,
                         ),
                       ),
                     ],

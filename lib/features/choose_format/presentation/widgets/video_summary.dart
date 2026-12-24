@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/utils/size_format.dart';
 import '../../../../core/widgets/thumbnail_box.dart';
 import '../../domain/entities/media_info_entity.dart';
@@ -25,10 +25,10 @@ class VideoSummary extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Text(info.title, style: AppTextStyles.itemTitle),
+        Text(info.title, style: context.style.itemTitle),
         if (info.seconds > 0) ...[
           const SizedBox(height: 2),
-          Text(formatDuration(info.seconds), style: AppTextStyles.muted),
+          Text(formatDuration(info.seconds), style: context.style.muted),
         ],
       ],
     );

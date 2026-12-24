@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'failed_download_card.dart';
 
@@ -29,11 +28,11 @@ class ActiveDownloadCard extends StatelessWidget {
     }
     final stopped = item.isPaused;
     const onGreen = TextStyle(
-      fontFamily: AppTextStyles.fontFamily,
-      color: Colors.white,
+      fontFamily: AppStyle.fontFamily,
+      color: AppStyle.onGreen,
     );
     return Card(
-      color: AppColors.green,
+      color: AppStyle.brandGreen,
       child: Padding(
         padding: const EdgeInsets.all(AppTheme.pagePadding),
         child: Column(
@@ -51,7 +50,10 @@ class ActiveDownloadCard extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               item.statusText,
-              style: onGreen.copyWith(fontSize: 14, color: AppColors.mint),
+              style: onGreen.copyWith(
+                fontSize: 14,
+                color: AppStyle.onGreenMuted,
+              ),
             ),
             const SizedBox(height: 12),
             // Own layer: a progress tick repaints just the bar, not the card.
@@ -61,8 +63,8 @@ class ActiveDownloadCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: item.isFinishing ? null : item.progress,
                   minHeight: 10,
-                  backgroundColor: AppColors.track,
-                  color: stopped ? AppColors.pausedBar : AppColors.yellow,
+                  backgroundColor: AppStyle.trackOnGreen,
+                  color: stopped ? AppStyle.pausedBar : AppStyle.yellow,
                 ),
               ),
             ),
@@ -75,8 +77,8 @@ class ActiveDownloadCard extends StatelessWidget {
                     icon: stopped
                         ? Icons.play_arrow_rounded
                         : Icons.pause_rounded,
-                    background: AppColors.card,
-                    foreground: AppColors.darkGreen,
+                    background: AppStyle.onGreen,
+                    foreground: AppStyle.darkGreen,
                     onPressed: item.isFinishing ? null : onPauseResume,
                   ),
                 ),
@@ -84,8 +86,8 @@ class ActiveDownloadCard extends StatelessWidget {
                 Expanded(
                   child: _CardButton(
                     label: 'Cancel',
-                    background: AppColors.darkGreen,
-                    foreground: Colors.white,
+                    background: AppStyle.darkGreen,
+                    foreground: AppStyle.onGreen,
                     onPressed: onCancel,
                   ),
                 ),
@@ -123,7 +125,7 @@ class _CardButton extends StatelessWidget {
         minimumSize: const Size(48, 48),
         backgroundColor: background,
         foregroundColor: foreground,
-        textStyle: AppTextStyles.button,
+        textStyle: context.style.button,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
     );

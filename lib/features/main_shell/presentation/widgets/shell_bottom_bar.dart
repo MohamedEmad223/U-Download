@@ -2,8 +2,7 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 
 class ShellBottomBar extends StatelessWidget {
   const ShellBottomBar({
@@ -39,11 +38,9 @@ class ShellBottomBar extends StatelessWidget {
               filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: AppColors.card.withValues(alpha: 0.65),
+                  color: context.style.card.withValues(alpha: 0.65),
                   borderRadius: radius,
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.6),
-                  ),
+                  border: Border.all(color: context.style.glassBorder),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(8),
@@ -93,13 +90,13 @@ class _BarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? AppColors.darkGreen : AppColors.mutedText;
+    final color = selected ? context.style.onMint : context.style.mutedText;
     final radius = BorderRadius.circular(18);
     return Semantics(
       button: true,
       selected: selected,
       child: Material(
-        color: selected ? AppColors.mint : Colors.transparent,
+        color: selected ? context.style.mint : Colors.transparent,
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
@@ -116,7 +113,7 @@ class _BarItem extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.itemTitle.copyWith(
+                    style: context.style.itemTitle.copyWith(
                       fontSize: 14,
                       color: color,
                       fontWeight: selected ? FontWeight.w600 : FontWeight.w500,

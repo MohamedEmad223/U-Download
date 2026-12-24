@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_style.dart';
 
 /// White round back button used on pushed screens.
 class RoundBackButton extends StatelessWidget {
@@ -13,8 +13,8 @@ class RoundBackButton extends StatelessWidget {
         tooltip: 'Back',
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         style: IconButton.styleFrom(
-          backgroundColor: AppColors.card,
-          foregroundColor: AppColors.text,
+          backgroundColor: context.style.card,
+          foregroundColor: context.style.text,
           fixedSize: const Size(44, 44),
         ),
         icon: const Icon(Icons.chevron_left_rounded, size: 28),

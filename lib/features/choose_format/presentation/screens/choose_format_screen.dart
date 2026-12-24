@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/routing/link_error_args.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_message.dart';
 import '../../../../core/widgets/round_back_button.dart';
@@ -64,13 +64,13 @@ class _Reading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 16),
-          Text('Reading the link...', style: AppTextStyles.muted),
+          const CircularProgressIndicator(),
+          const SizedBox(height: 16),
+          Text('Reading the link...', style: context.style.muted),
         ],
       ),
     );

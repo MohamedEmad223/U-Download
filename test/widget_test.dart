@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:u_download/core/di/injection.dart';
 import 'package:u_download/main.dart';
 
@@ -9,6 +10,7 @@ void main() {
   late FakeDownloadEngine engine;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
     engine = FakeDownloadEngine();
     await configureDependencies(engine: engine);
   });
@@ -244,6 +246,24 @@ void main() {
 
     expect(find.text('Save as'), findsOneWidget);
     expect(find.text('A quiet walk by the sea'), findsOneWidget);
+    await closeApp(tester);
+  });
+
+  testWidgets('the Home button switches between dark and light', (
+    tester,
+  ) async {
+    await openApp(tester);
+    Brightness shown() =>
+        Theme.of(tester.element(find.byType(TextField))).brightness;
+    expect(shown(), Brightness.light);
+
+    await tester.tap(find.byTooltip('Dark theme'));
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.dark);
+
+    await tester.tap(find.byTooltip('Light theme'));
+    await tester.pumpAndSettle();
+    expect(shown(), Brightness.light);
     await closeApp(tester);
   });
 }

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class ErrorTipsCard extends StatelessWidget {
@@ -26,14 +25,14 @@ class ErrorTipsCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Padding(
-                      padding: EdgeInsets.only(top: 8, right: 12),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, right: 12),
                       child: CircleAvatar(
                         radius: 3,
-                        backgroundColor: AppColors.green,
+                        backgroundColor: context.style.accent,
                       ),
                     ),
-                    Expanded(child: Text(tip, style: AppTextStyles.body)),
+                    Expanded(child: Text(tip, style: context.style.body)),
                   ],
                 ),
               ),

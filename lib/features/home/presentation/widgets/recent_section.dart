@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../downloads/presentation/bloc/downloads_cubit.dart';
 import '../../../downloads/presentation/bloc/downloads_state.dart';
 import '../../../main_shell/presentation/bloc/main_shell_cubit.dart';
@@ -29,14 +28,12 @@ class RecentSection extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Expanded(
-                  child: Text('Recent', style: AppTextStyles.heading),
-                ),
+                Expanded(child: Text('Recent', style: context.style.heading)),
                 TextButton(
                   style: TextButton.styleFrom(
                     minimumSize: const Size(48, 48),
-                    foregroundColor: AppColors.green,
-                    textStyle: AppTextStyles.button,
+                    foregroundColor: context.style.accent,
+                    textStyle: context.style.button,
                   ),
                   onPressed: () => context.read<MainShellCubit>().selectTab(
                     MainShellCubit.downloadsTab,
@@ -46,11 +43,11 @@ class RecentSection extends StatelessWidget {
               ],
             ),
             if (items.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
                   'Files you save will show up here.',
-                  style: AppTextStyles.muted,
+                  style: context.style.muted,
                 ),
               )
             else

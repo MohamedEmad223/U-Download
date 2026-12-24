@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_style.dart';
 
 /// Picture for a video or audio file. Shows the real image when there is
 /// one, and a drawing while it loads or when it can't be loaded.
@@ -76,7 +76,7 @@ class _ScenePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(w * 0.72, h * 0.3),
       h * 0.16,
-      Paint()..color = AppColors.yellow,
+      Paint()..color = AppStyle.yellow,
     );
     final far = Path()
       ..moveTo(0, h * 0.7)
@@ -105,10 +105,10 @@ class _WavePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = AppColors.green);
+    canvas.drawRect(Offset.zero & size, Paint()..color = AppStyle.brandGreen);
     final barWidth = size.width / (_heights.length * 2 + 1);
     final paint = Paint()
-      ..color = AppColors.yellow
+      ..color = AppStyle.yellow
       ..strokeCap = StrokeCap.round
       ..strokeWidth = barWidth;
     for (var i = 0; i < _heights.length; i++) {

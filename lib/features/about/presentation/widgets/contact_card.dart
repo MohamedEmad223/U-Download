@@ -2,8 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/constants/about_info.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 
 class ContactCard extends StatelessWidget {
   const ContactCard({super.key});
@@ -65,7 +64,7 @@ class _RowDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      const Divider(height: 1, color: AppColors.track);
+      Divider(height: 1, color: context.style.track);
 }
 
 class _InfoRow extends StatelessWidget {
@@ -96,7 +95,7 @@ class _InfoRow extends StatelessWidget {
         children: [
           Text(
             label,
-            style: AppTextStyles.itemTitle.copyWith(
+            style: context.style.itemTitle.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -106,8 +105,8 @@ class _InfoRow extends StatelessWidget {
               value,
               textAlign: TextAlign.end,
               style: uri == null
-                  ? AppTextStyles.muted
-                  : AppTextStyles.muted.copyWith(color: AppColors.green),
+                  ? context.style.muted
+                  : context.style.muted.copyWith(color: context.style.accent),
             ),
           ),
         ],

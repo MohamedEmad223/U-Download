@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/about_info.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/round_back_button.dart';
 import '../widgets/contact_card.dart';
@@ -23,12 +23,12 @@ class AboutScreen extends StatelessWidget {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.all(AppTheme.pagePadding),
-                children: const [
-                  ProfileCard(),
-                  SizedBox(height: 16),
-                  ContactCard(),
-                  SizedBox(height: 16),
-                  Text(AboutInfo.permissionNote, style: AppTextStyles.muted),
+                children: [
+                  const ProfileCard(),
+                  const SizedBox(height: 16),
+                  const ContactCard(),
+                  const SizedBox(height: 16),
+                  Text(AboutInfo.permissionNote, style: context.style.muted),
                 ],
               ),
             ),

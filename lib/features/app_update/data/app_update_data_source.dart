@@ -17,8 +17,7 @@ class AppUpdateConfig {
 /// newer or the check fails for any reason (offline, rate limit, no release).
 class AppUpdateDataSource {
   Future<AppUpdateInfo?> latestIfNewer() async {
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 8);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
       final uri = Uri.https(
         'api.github.com',

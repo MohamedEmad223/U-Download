@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_message.dart';
 import '../bloc/downloads_cubit.dart';
@@ -38,10 +38,10 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
       slivers: [
         SliverPadding(
           padding: EdgeInsets.fromLTRB(pad, pad, pad, 0),
-          sliver: const SliverToBoxAdapter(
+          sliver: SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.only(bottom: 16),
-              child: Text('Downloads', style: AppTextStyles.screenTitle),
+              child: Text('Downloads', style: context.style.screenTitle),
             ),
           ),
         ),
@@ -85,7 +85,7 @@ class _ErrorSliver extends StatelessWidget {
           sliver: SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.only(bottom: 16),
-              child: Text(message, style: AppTextStyles.muted),
+              child: Text(message, style: context.style.muted),
             ),
           ),
         );

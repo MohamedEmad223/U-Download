@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 
 /// Video / Audio switch.
 class KindSwitch extends StatelessWidget {
@@ -24,12 +23,12 @@ class KindSwitch extends StatelessWidget {
         onSelectionChanged: (value) => onChanged(value.first),
         style: SegmentedButton.styleFrom(
           minimumSize: const Size(48, 48),
-          backgroundColor: AppColors.track,
-          foregroundColor: AppColors.mutedText,
-          selectedBackgroundColor: AppColors.card,
-          selectedForegroundColor: AppColors.text,
+          backgroundColor: context.style.track,
+          foregroundColor: context.style.mutedText,
+          selectedBackgroundColor: context.style.selectedSegment,
+          selectedForegroundColor: context.style.text,
           side: BorderSide.none,
-          textStyle: AppTextStyles.button,
+          textStyle: context.style.button,
         ),
       ),
     );

@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/link_finder.dart';
 import '../../../../core/widgets/yellow_button.dart';
@@ -56,7 +56,7 @@ class _LinkInputCardState extends State<LinkInputCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Video or audio link', style: AppTextStyles.muted),
+            Text('Video or audio link', style: context.style.muted),
             const SizedBox(height: 8),
             TextField(
               controller: _controller,

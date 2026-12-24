@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_colors.dart';
-import '../theme/app_text_styles.dart';
+import '../theme/app_style.dart';
 import '../theme/app_theme.dart';
 
 /// The one main action of a screen.
@@ -25,9 +24,9 @@ class YellowButton extends StatelessWidget {
       child: FilledButton(
         onPressed: onPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.yellow,
-          foregroundColor: AppColors.text,
-          textStyle: AppTextStyles.button,
+          backgroundColor: AppStyle.yellow,
+          foregroundColor: AppStyle.onYellow,
+          textStyle: context.style.button,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.buttonRadius),
           ),

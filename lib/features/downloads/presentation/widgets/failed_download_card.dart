@@ -2,8 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/entities/download_item_entity.dart';
 import '../../../../core/error/api_error_handler.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/yellow_button.dart';
 
@@ -49,12 +48,12 @@ class FailedDownloadCard extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.error.withValues(alpha: 0.1),
+                    color: context.style.error.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.error_outline_rounded,
-                    color: AppColors.error,
+                    color: context.style.error,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -66,15 +65,15 @@ class FailedDownloadCard extends StatelessWidget {
                         item.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.itemTitle.copyWith(
+                        style: context.style.itemTitle.copyWith(
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         _headline,
-                        style: AppTextStyles.muted.copyWith(
-                          color: AppColors.error,
+                        style: context.style.muted.copyWith(
+                          color: context.style.error,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -84,7 +83,7 @@ class FailedDownloadCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Text(_reason, style: AppTextStyles.muted),
+            Text(_reason, style: context.style.muted),
             const SizedBox(height: 16),
             YellowButton(
               label: 'Try again',
@@ -96,8 +95,8 @@ class FailedDownloadCard extends StatelessWidget {
               child: TextButton(
                 style: TextButton.styleFrom(
                   minimumSize: const Size(48, 48),
-                  foregroundColor: AppColors.mutedText,
-                  textStyle: AppTextStyles.button,
+                  foregroundColor: context.style.mutedText,
+                  textStyle: context.style.button,
                 ),
                 onPressed: onCancel,
                 child: const Text('Remove'),

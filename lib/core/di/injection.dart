@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/app_update/data/app_update_data_source.dart';
 import '../../features/app_update/presentation/bloc/app_update_cubit.dart';
@@ -29,6 +30,7 @@ import '../../features/main_shell/domain/repos/main_shell_repository.dart';
 import '../../features/main_shell/domain/usecases/watch_shared_links_usecase.dart';
 import '../../features/main_shell/presentation/bloc/main_shell_cubit.dart';
 import '../engine/download_engine.dart';
+import '../theme/theme_cubit.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -37,6 +39,11 @@ Future<void> configureDependencies({DownloadEngine? engine}) async {
   await getIt.reset();
 
   getIt.registerLazySingleton<DownloadEngine>(() => engine ?? DownloadEngine());
+
+  // Loaded before the first frame so the saved theme shows right away.
+  final prefs = await SharedPreferences.getInstance();
+  getIt.registerSingleton<SharedPreferences>(prefs);
+  getIt.registerFactory(() => ThemeCubit(getIt()));
 
   _chooseFormat();
   _downloads();

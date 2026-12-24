@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/routing/link_error_args.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/round_back_button.dart';
 import '../../../../core/widgets/yellow_button.dart';
@@ -46,18 +45,18 @@ class LinkErrorScreen extends StatelessWidget {
                     children: [
                       const BrokenLinkPicture(),
                       const SizedBox(height: 20),
-                      const Text(
+                      Text(
                         "This link can't be saved",
-                        style: AppTextStyles.heading,
+                        style: context.style.heading,
                       ),
                       const SizedBox(height: 6),
-                      Text(args.message, style: AppTextStyles.muted),
+                      Text(args.message, style: context.style.muted),
                       if (updateFailure != null) ...[
                         const SizedBox(height: 12),
                         Text(
                           'Could not update: $updateFailure',
-                          style: AppTextStyles.muted.copyWith(
-                            color: AppColors.error,
+                          style: context.style.muted.copyWith(
+                            color: context.style.error,
                           ),
                         ),
                       ],
@@ -82,8 +81,8 @@ class LinkErrorScreen extends StatelessWidget {
                       TextButton(
                         style: TextButton.styleFrom(
                           minimumSize: const Size.fromHeight(48),
-                          foregroundColor: AppColors.green,
-                          textStyle: AppTextStyles.button,
+                          foregroundColor: context.style.accent,
+                          textStyle: context.style.button,
                         ),
                         onPressed: updating
                             ? null

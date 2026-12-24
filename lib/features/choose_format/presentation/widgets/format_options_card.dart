@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 import '../../domain/entities/quality_option_entity.dart';
 
 /// One white card with the three quality choices.
@@ -24,7 +23,7 @@ class FormatOptionsCard extends StatelessWidget {
       child: Column(
         children: [
           for (var i = 0; i < options.length; i++) ...[
-            if (i > 0) const Divider(height: 1, color: AppColors.track),
+            if (i > 0) Divider(height: 1, color: context.style.track),
             _OptionRow(
               option: options[i],
               selected: i == selected,
@@ -57,7 +56,7 @@ class _OptionRow extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 64),
-          color: selected ? AppColors.mint.withValues(alpha: 0.5) : null,
+          color: selected ? context.style.mint.withValues(alpha: 0.5) : null,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: Row(
             children: [
@@ -65,7 +64,9 @@ class _OptionRow extends StatelessWidget {
                 selected
                     ? Icons.radio_button_checked_rounded
                     : Icons.radio_button_unchecked_rounded,
-                color: selected ? AppColors.green : AppColors.inputBorder,
+                color: selected
+                    ? context.style.accent
+                    : context.style.inputBorder,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -74,16 +75,16 @@ class _OptionRow extends StatelessWidget {
                   children: [
                     Text(
                       option.name,
-                      style: AppTextStyles.itemTitle.copyWith(
+                      style: context.style.itemTitle.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(option.hint, style: AppTextStyles.muted),
+                    Text(option.hint, style: context.style.muted),
                   ],
                 ),
               ),
               if (option.sizeLabel != null)
-                Text(option.sizeLabel!, style: AppTextStyles.muted),
+                Text(option.sizeLabel!, style: context.style.muted),
             ],
           ),
         ),

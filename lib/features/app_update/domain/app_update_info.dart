@@ -22,7 +22,9 @@ bool isNewerVersion(String latest, String current) {
 }
 
 List<int> _parts(String version) {
-  final core = version.replaceFirst(RegExp(r'^[vV]'), '').split(RegExp(r'[+-]'));
+  final core = version
+      .replaceFirst(RegExp(r'^[vV]'), '')
+      .split(RegExp(r'[+-]'));
   final numbers = core.first.split('.');
   return List.generate(
     3,

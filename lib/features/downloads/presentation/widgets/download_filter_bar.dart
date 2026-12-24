@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/app_style.dart';
 
 enum DownloadFilter {
   all('All'),
@@ -35,14 +34,18 @@ class DownloadFilterBar extends StatelessWidget {
             showCheckmark: false,
             materialTapTargetSize: MaterialTapTargetSize.padded,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            labelStyle: AppTextStyles.itemTitle.copyWith(
+            labelStyle: context.style.itemTitle.copyWith(
               fontSize: 14,
-              color: filter == selected ? Colors.white : AppColors.text,
+              color: filter == selected
+                  ? context.style.onAccent
+                  : context.style.text,
             ),
-            backgroundColor: AppColors.mint,
-            selectedColor: AppColors.text,
+            backgroundColor: context.style.mint,
+            selectedColor: context.style.text,
             side: BorderSide(
-              color: filter == selected ? AppColors.text : AppColors.mint,
+              color: filter == selected
+                  ? context.style.text
+                  : context.style.mint,
             ),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
