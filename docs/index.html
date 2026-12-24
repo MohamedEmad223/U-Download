@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDownload for Android</title>
+<meta name="description" content="Paste a link, pick a quality, and UDownload saves the video or audio to your Android phone. Download the APK for Android 10 or newer.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b5d46" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#084432" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mohamedemad223.github.io/U-Download/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UDownload for Android">
+<meta property="og:description" content="Paste a link, pick a quality, and save the video or audio to your phone.">
+<meta property="og:url" content="https://mohamedemad223.github.io/U-Download/">
+<meta property="og:image" content="https://mohamedemad223.github.io/U-Download/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The UDownload logo: a yellow arrow dropping into a white letter U">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/ReadexPro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H15M9 3.5h6v4H9z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="3.5"/></symbol>
+  <symbol id="t-desert" viewBox="0 0 64 56"><path fill="#f2b27a" d="M0 0h64v56H0z"/><circle cx="46" cy="17" r="9" fill="#ffd23f"/><path fill="#c4573a" d="m0 39 19-15 16 14 13-9 16 10v17H0z"/><path fill="#7a2f2f" d="M0 44h64v12H0z"/></symbol>
+  <symbol id="t-sea" viewBox="0 0 64 56"><path fill="#cde7ee" d="M0 0h64v56H0z"/><circle cx="46" cy="17" r="9" fill="#ffd23f"/><path fill="#2e7f96" d="m0 39 19-15 16 14 13-9 16 10v17H0z"/><path fill="#e8cf9a" d="M0 44h64v12H0z"/></symbol>
+  <symbol id="t-audio" viewBox="0 0 64 56"><path fill="#0b5d46" d="M0 0h64v56H0z"/><path stroke="#ffd23f" stroke-width="4.3" stroke-linecap="round" d="M6.4 22v12M15 16v24M23.5 10v36M32 18v20M40.5 13v30M49 20v16M57.6 16v24"/></symbol>
+</svg>
+
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#main"><img src="assets/icon.png" alt="" width="40" height="40">UDownload</a>
+    <div>
+      <a class="wide" href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/MohamedEmad223/U-Download">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="wrap split" id="main" tabindex="-1">
+    <div class="pitch">
+      <h1>Save videos and audio from a link</h1>
+      <p>UDownload is an Android app. Paste a link, pick a quality, and the file lands in your gallery or music library.</p>
+      <a class="button" data-download href="https://github.com/MohamedEmad223/U-Download/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
+      <p class="meta"><span data-release></span>Android 10 or newer, 64-bit ARM phones</p>
+    </div>
+
+    <figure class="stage" role="img" aria-label="The UDownload home screen with a link field, a Paste and continue button and three sample files, sitting inside the U of the logo">
+      <svg class="u" viewBox="0 0 420 620" aria-hidden="true"><path d="M30 330v80a180 180 0 0 0 360 0v-80"/></svg>
+      <div class="bowl" aria-hidden="true">
+        <div class="phone">
+          <div class="status"><span>9:41</span><i></i></div>
+          <div class="top"><b>UDownload</b><img src="assets/icon.png" alt=""></div>
+          <strong>Paste a link to save it</strong>
+          <div class="card">
+            <small>Video or audio link</small>
+            <div class="field">https://</div>
+            <div class="paste"><svg><use href="#i-paste"/></svg>Paste and continue</div>
+          </div>
+          <div class="recent"><b>Recent</b><span>See all</span></div>
+          <div class="file"><svg><use href="#t-desert"/></svg><p><b>Desert road trip</b>Video, 720p</p><i><svg><use href="#i-play"/></svg></i></div>
+          <div class="file"><svg><use href="#t-audio"/></svg><p><b>Rain sounds</b>Audio, MP3</p><i><svg><use href="#i-play"/></svg></i></div>
+          <div class="file"><svg><use href="#t-sea"/></svg><p><b>Sea at noon</b>Video, 720p</p><i><svg><use href="#i-play"/></svg></i></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" id="how">
+    <h2>From link to file in three steps</h2>
+    <ol class="steps">
+      <li>
+        <div class="demo" aria-hidden="true"><div class="field">https://</div><div class="paste"><svg><use href="#i-paste"/></svg>Paste and continue</div></div>
+        <h3>Paste a link</h3>
+        <p>Copy it from another app, or use that app’s Share menu and choose UDownload.</p>
+      </li>
+      <li>
+        <div class="demo list" aria-hidden="true">
+          <div><i></i><p><b>Best quality</b>1080p, for big screens</p></div>
+          <div class="on"><i></i><p><b>Balanced</b>720p, good for phones</p></div>
+          <div><i></i><p><b>Small file</b>360p, saves space</p></div>
+        </div>
+        <h3>Pick video or audio</h3>
+        <p>Choose a quality for either one. Balanced is already selected, so you can just carry on.</p>
+      </li>
+      <li>
+        <div class="demo" aria-hidden="true">
+          <div class="file"><svg><use href="#t-sea"/></svg><p><b>Sea at noon</b>Video, 720p</p><i><svg><use href="#i-play"/></svg></i></div>
+          <div class="file"><svg><use href="#t-audio"/></svg><p><b>Rain sounds</b>Audio, MP3</p><i><svg><use href="#i-play"/></svg></i></div>
+        </div>
+        <h3>Open it anywhere</h3>
+        <p>Videos go to Movies/UDownload and audio to Music/UDownload, where your other apps can find them.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mint">
+    <div class="wrap split">
+      <div>
+        <h2>Downloads that keep going</h2>
+        <dl>
+          <div><dt>Leave the app</dt><dd>Downloads continue in the background, with a notification to show progress.</dd></div>
+          <div><dt>Pause and resume</dt><dd>Downloads survive an app restart and carry on from where they stopped.</dd></div>
+          <div><dt>MP4 or MP3</dt><dd>Keep the video, or only the sound. If MP3 conversion fails, you still get the original audio.</dd></div>
+          <div><dt>Stays up to date</dt><dd>Sites change often, so the downloader checks for its own updates, at most once a day.</dd></div>
+        </dl>
+      </div>
+      <div class="active" aria-hidden="true">
+        <b>Desert road trip</b>
+        <span>64%, about 2 min left</span>
+        <div class="bar"><i></i></div>
+        <div class="acts"><span><svg><use href="#i-pause"/></svg>Pause</span><span>Cancel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Install it on your phone</h2>
+    <div class="split start">
+      <ol class="install">
+        <li><b>Download the APK</b> on your Android phone.</li>
+        <li><b>Open the file.</b> The first time, Android asks you to allow installs from your browser. Allow it, then go back.</li>
+        <li><b>Tap Install.</b> Android may warn you because the app doesn’t come from Google Play.</li>
+      </ol>
+      <div class="notes">
+        <h3>Before you start</h3>
+        <ul>
+          <li>You need Android 10 or newer and a 64-bit ARM phone, which covers most modern phones.</li>
+          <li>The first link takes longer, because the app sets up its downloader.</li>
+          <li>Live streams aren’t supported. A playlist link saves only its first item.</li>
+          <li>There is no iPhone version.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="last">
+      <h2>Get UDownload</h2>
+      <a class="button" data-download href="https://github.com/MohamedEmad223/U-Download/releases/latest"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
+    </div>
+    <p class="rights">Only save videos and audio that you own or have permission to download. Follow the terms of the sites you use and the laws where you live.</p>
+    <div class="credits">
+      <span>Made by Mohamed Emad</span>
+      <span><a href="https://github.com/MohamedEmad223">GitHub</a><a href="https://www.linkedin.com/in/mohamed-emad22">LinkedIn</a><a href="https://github.com/MohamedEmad223/U-Download/releases">All releases</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
